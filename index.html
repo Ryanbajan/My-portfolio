@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Portfolio of Jhon Ryan L. Bajan, student and aspiring web developer.">
 <title>Jhon Ryan L. Bajan | Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
@@ -23,6 +23,7 @@ body{font-family:Figtree,Arial,sans-serif;background:var(--bg);color:var(--text)
 h1,h2,h3,.logo{font-family:"Bricolage Grotesque",Arial,sans-serif;line-height:1.15}
 a{color:var(--accent)}
 a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.logo svg{display:block;width:40px;height:40px;border-radius:50%;box-shadow:0 4px 14px rgba(81,70,184,.3)}
 .wrap{width:min(960px,100% - 40px);margin-inline:auto}
 
 header{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
@@ -31,6 +32,7 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 nav a{color:var(--muted);text-decoration:none;font-weight:600}
 nav a:hover,nav a.active{color:var(--accent)}
+nav a i{display:none}
 #theme{font:inherit;background:none;color:var(--text);border:1px solid var(--line);border-radius:20px;padding:2px 12px;cursor:pointer}
 
 .hero{background:var(--hero);color:var(--on-hero);padding:72px 0}
@@ -41,7 +43,7 @@ nav a:hover,nav a.active{color:var(--accent)}
 .btn.solid{background:var(--on-hero);color:#fff}
 .photo{flex:none;width:260px;height:320px;border-radius:130px 130px 16px 16px;border:6px solid #fff;background:#fff;display:grid;place-items:center;overflow:hidden;font:800 4rem "Bricolage Grotesque",sans-serif;color:#007584}
 .photo img{width:100%;height:100%;object-fit:cover;grid-area:1/1}
-.photo span{grid-area:1/1}
+.photo .avatar{grid-area:1/1;width:100%;height:100%;display:block}
 
 section{padding:56px 0;border-bottom:1px solid var(--line)}
 section .wrap{display:grid;grid-template-columns:220px 1fr;gap:24px}
@@ -65,9 +67,8 @@ footer{text-align:center;padding:28px 20px;color:var(--muted)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Aesthetic theme: soft sky gradients and frosted glass */
-:root{--bg:#f4f7ff;--surface:rgba(255,255,255,.65);--text:#232747;--muted:#555a7d;--accent:#5146b8;--line:rgba(81,70,184,.18);--on-hero:#232747;--sky:linear-gradient(135deg,#bdefff,#d9d2ff 55%,#ffd6e8)}
-:root[data-theme="dark"]{--bg:#12132b;--surface:rgba(255,255,255,.07);--text:#eef0ff;--muted:#b9bde0;--accent:#b9b0ff;--line:rgba(185,176,255,.2);--on-hero:#f3f2ff;--sky:linear-gradient(135deg,#123a56,#31266b 55%,#5a2750)}
+:root{--bg:#f4f7ff;--surface:rgba(255,255,255,.65);--text:#232747;--muted:#555a7d;--accent:#5146b8;--line:rgba(81,70,184,.18);--on-hero:#232747;--bar:rgba(248,248,255,.82);--sky:linear-gradient(135deg,#bdefff,#d9d2ff 55%,#ffd6e8)}
+:root[data-theme="dark"]{--bg:#12132b;--surface:rgba(255,255,255,.07);--text:#eef0ff;--muted:#b9bde0;--accent:#b9b0ff;--line:rgba(185,176,255,.2);--on-hero:#f3f2ff;--bar:rgba(18,19,43,.82);--sky:linear-gradient(135deg,#123a56,#31266b 55%,#5a2750)}
 body{background:radial-gradient(circle at 0 40%,rgba(0,188,212,.14),transparent 40%),radial-gradient(circle at 100% 75%,rgba(255,120,180,.14),transparent 40%),var(--bg) fixed}
 header{background:var(--surface);backdrop-filter:blur(14px)}
 .hero{background:var(--sky);padding:96px 0 110px;border-radius:0 0 50% 50%/0 0 48px 48px}
@@ -84,22 +85,67 @@ section .wrap{background:var(--surface);border:1px solid var(--line);border-radi
 .project{border:1px solid var(--line);border-radius:20px;transition:transform .2s,box-shadow .2s}
 .project::before{content:"";display:block;width:48px;height:8px;border-radius:8px;margin-bottom:16px;background:linear-gradient(90deg,#00bcd4,#9678ff,#ff78b4)}
 .project:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(81,70,184,.18)}
-@media (max-width:650px){.hero{padding:48px 0 70px}section .wrap{padding:24px}}
 @media (prefers-reduced-motion:reduce){.photo{animation:none}.btn,.project{transition:none}}
+
+@media (max-width:650px){
+  :root{padding-top:env(safe-area-inset-top,0px)}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Figtree,sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+  h1,h2,h3,.logo{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Bricolage Grotesque",sans-serif}
+  .wrap{width:calc(100% - 32px)}
+
+  header{position:static;background:none;backdrop-filter:none;border:0}
+  header .wrap{flex-wrap:nowrap;padding:12px 0 4px}
+  .logo{font-size:1.05rem;font-weight:700}
+  #theme{order:2;font-size:.85rem;font-weight:600;color:var(--accent);background:var(--surface);border:0;border-radius:999px;padding:6px 14px}
+
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:30;flex-wrap:nowrap;justify-content:space-around;gap:0;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bar);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-top:.5px solid var(--line)}
+  nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.68rem;font-weight:600;padding:2px 0}
+  nav a i{display:block;font-style:normal;font-size:1.4rem;line-height:1.2;filter:grayscale(1);opacity:.7;transition:filter .3s,opacity .3s,transform .3s}
+  nav a.active i{filter:drop-shadow(0 0 4px var(--accent)) drop-shadow(0 0 10px var(--accent)) drop-shadow(0 0 18px var(--accent));opacity:1;transform:translateY(-2px) scale(1.12)}
+
+  .hero{margin:8px 16px 0;padding:32px 20px;border-radius:34px;text-align:left}
+  .hero .wrap{width:100%;flex-direction:column-reverse;align-items:flex-start;gap:20px}
+  .photo{width:120px;height:120px;border-radius:50%;border-width:5px;font-size:2.2rem;box-shadow:0 10px 24px rgba(60,50,130,.25);animation:none}
+  .hero h1{font-size:2.2rem;letter-spacing:-.03em;margin-bottom:10px}
+  .hero p{font-size:1.05rem;margin-bottom:20px}
+  .hero .wrap>div:first-child{width:100%}
+  .btn{display:block;width:100%;text-align:center;margin:0 0 10px;padding:14px;border-radius:14px}
+  .btn:hover{transform:none}
+
+  section{padding:10px 0}
+  #about{padding-top:20px}
+  section .wrap{gap:12px;padding:20px;border-radius:22px;box-shadow:none}
+  h2{font-size:1.5rem;letter-spacing:-.02em}
+  .skills li{border-radius:999px;font-size:.95rem;padding:7px 16px}
+  .projects{grid-template-columns:1fr;gap:12px}
+  .project{border-radius:18px;padding:16px;background:var(--bg)}
+  .project:hover{transform:none;box-shadow:none}
+  .contact div p{padding:13px 0;border-top:.5px solid var(--line)}
+  .contact div p:first-child{border-top:0}
+  footer{padding:20px 16px}
+}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#home"></a>
+    <a class="logo" href="#home" aria-label="Jhon Ryan L. Bajan, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bdefff"/><stop offset=".55" stop-color="#d9d2ff"/><stop offset="1" stop-color="#ffd6e8"/></linearGradient></defs>
+        <circle cx="20" cy="20" r="20" fill="url(#lg-bg)"/>
+        <circle cx="20" cy="15" r="6.5" fill="#5146b8"/>
+        <path d="M7 36c1-8 6-12 13-12s12 4 13 12a20 20 0 0 1-26 0z" fill="#5146b8"/>
+      </svg>
+    </a>
     <nav aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-      <button id="theme" type="button">Dark mode</button>
+      <a href="#home"><i aria-hidden="true">🏠</i>Home</a>
+      <a href="#about"><i aria-hidden="true">👤</i>About</a>
+      <a href="#skills"><i aria-hidden="true">✨</i>Skills</a>
+      <a href="#projects"><i aria-hidden="true">💻</i>Projects</a>
+      <a href="#contact"><i aria-hidden="true">✉️</i>Contact</a>
     </nav>
+    <button id="theme" type="button">Dark mode</button>
   </div>
 </header>
 
@@ -113,7 +159,15 @@ section .wrap{background:var(--surface);border:1px solid var(--line);border-radi
         <a class="btn" href="#contact">Contact me</a>
       </div>
       <div class="photo">
-        <span aria-hidden="true">JRB</span>
+        <svg class="avatar" viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="av-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bdefff"/><stop offset=".55" stop-color="#d9d2ff"/><stop offset="1" stop-color="#ffd6e8"/></linearGradient>
+            <linearGradient id="av-fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6cf0"/><stop offset="1" stop-color="#5146b8"/></linearGradient>
+          </defs>
+          <rect width="100" height="120" fill="url(#av-bg)"/>
+          <circle cx="50" cy="46" r="20" fill="url(#av-fg)"/>
+          <path d="M12 120c0-26 17-42 38-42s38 16 38 42z" fill="url(#av-fg)"/>
+        </svg>
         <img src="Photo.jpg" alt="Jhon Ryan L. Bajan" onerror="this.remove()">
       </div>
     </div>
@@ -164,7 +218,7 @@ section .wrap{background:var(--surface);border:1px solid var(--line);border-radi
 </main>
 
 <footer>
-  <p></p>
+  <p>© <span id="year"></span> Jhon Ryan L. Bajan</p>
 </footer>
 
 <script>
@@ -186,7 +240,6 @@ button.addEventListener('click', () => {
   try { localStorage.setItem('theme', next); } catch (e) {}
 });
 
-// Highlight the menu link for the section on screen
 const links = document.querySelectorAll('nav a');
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
